@@ -7,14 +7,14 @@
 - `index.html` … 自己紹介ページ本体
 - `style.css` … スタイル（ターミナル風のダークテーマ）
 
-## ⚠️ 意図的な脆弱性（学習用）
+## 学習メモ: DOM-based XSS と修正
 
-このサイトには **DOM-based XSS** の脆弱性が1つ、学習目的で意図的に入っています。
+このサイトには、最初は学習用に **DOM-based XSS** を意図的に入れていました。現在は修正済みです。
 
 - **場所**: `index.html` の `greet()` 関数
-- **原因**: URLの `?name=` の値を検証せずに `innerHTML` へ代入している
-- **試し方**: `index.html?name=<img src=x onerror=alert(document.domain)>` をブラウザで開く
-- **修正方法**: `innerHTML` の代わりに `textContent` を使う
+- **原因**: URLの `?name=` の値を検証せずに `innerHTML` へ代入していた
+- **以前の試し方**: `index.html?name=<img src=x onerror=alert(document.domain)>` を開くとアラートが出た
+- **修正**: `innerHTML` の代わりに `textContent` を使う
 
 ```js
 // 修正前（脆弱）
@@ -23,8 +23,6 @@ document.getElementById("greeting").innerHTML = "ようこそ、" + name + " さ
 // 修正後（安全）
 document.getElementById("greeting").textContent = "ようこそ、" + name + " さん！";
 ```
-
-> 公開運用する場合は、上の修正を適用してください。この脆弱性は自分で攻撃の仕組みを確かめるための教材です。
 
 ## 使い方
 
